@@ -1,0 +1,18 @@
+# Match the existing AI Worker name in Cloudflare before deploying.
+name = "ai-relight-bond"
+main = "src/worker.js"
+compatibility_date = "2026-11-15"
+keep_vars = true
+routes = [{ pattern = "ai.relight.bond", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+# Copy your existing AI Worker's bindings into this file before deploying.
+# For the API_KEYS namespace described in the API reference:
+# [[kv_namespaces]]
+# binding = "API_KEYS"
+# id = "YOUR_EXISTING_NAMESPACE_ID"
